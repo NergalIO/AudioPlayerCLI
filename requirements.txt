@@ -1,0 +1,3 @@
+rich>=13.0.0
+git+https://github.com/NergalIO/xaudio2py.git@main
+
