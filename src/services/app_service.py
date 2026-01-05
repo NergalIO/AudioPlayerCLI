@@ -62,8 +62,6 @@ class AppService:
             self._state.browser.current_dir = current_dir.parent
             self._state.browser.selected_index = 0
             self._state.browser = self._browser_service.refresh(self._state.browser)
-            # Stop playback when navigating
-            self._playback_service.stop()
     
     def _navigate_into(self) -> None:
         """Navigate into directory/drive or select file."""
@@ -80,15 +78,13 @@ class AppService:
             self._state.browser.current_dir = item.path
             self._state.browser.selected_index = 0
             self._state.browser = self._browser_service.refresh(self._state.browser)
-            self._playback_service.stop()
         elif item.item_type == BrowserItemType.DIR:
             # Navigate into directory
             self._state.browser.current_dir = item.path
             self._state.browser.selected_index = 0
             self._state.browser = self._browser_service.refresh(self._state.browser)
-            self._playback_service.stop()
         elif item.item_type == BrowserItemType.FILE:
-            # It's a WAV file - load and play
+            # It's an audio file (WAV, MP3) - load and play
             if self._playback_service.load(item.path):
                 self._playback_service.toggle_play_pause()
     

@@ -41,7 +41,7 @@ class BrowserService:
                     # Sort: directories first, then files
                     sorted_items = sorted(all_items, key=lambda x: (not self._fs.is_dir(x), x.name.lower()))
                     directories = [item for item in sorted_items if self._fs.is_dir(item)]
-                    files = [item for item in sorted_items if self._fs.is_file(item) and item.suffix.lower() == '.wav']
+                    files = [item for item in sorted_items if self._fs.is_file(item) and item.suffix.lower() in ('.wav', '.mp3')]
                 except PermissionError as e:
                     logger.warning(f"Permission denied accessing {browser_state.current_dir}: {e}")
                 
@@ -55,7 +55,7 @@ class BrowserService:
                 # Sort: directories first, then files
                 sorted_items = sorted(all_items, key=lambda x: (not self._fs.is_dir(x), x.name.lower()))
                 directories = [item for item in sorted_items if self._fs.is_dir(item)]
-                files = [item for item in sorted_items if self._fs.is_file(item) and item.suffix.lower() == '.wav']
+                files = [item for item in sorted_items if self._fs.is_file(item) and item.suffix.lower() in ('.wav', '.mp3')]
                 
                 items.extend(BrowserItem(BrowserItemType.DIR, dir_path, dir_path.name) for dir_path in directories)
                 items.extend(BrowserItem(BrowserItemType.FILE, file_path, file_path.name) for file_path in files)

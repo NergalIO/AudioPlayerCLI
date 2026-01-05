@@ -15,8 +15,8 @@ class AudioBackend(Protocol):
         """Shutdown the audio engine."""
         ...
     
-    def load_wav(self, path: str) -> Any:
-        """Load a WAV file and return a sound object."""
+    def load(self, path: str) -> Any:
+        """Load an audio file (WAV, MP3) and return a sound object."""
         ...
     
     def play(self, sound: Any, volume: float) -> Any:

@@ -22,7 +22,7 @@ class PlaybackService:
         self._state = PlaybackState()
     
     def load(self, path: Path) -> bool:
-        """Load a WAV file."""
+        """Load an audio file (WAV, MP3)."""
         try:
             # Stop current playback if any
             if self._playback_handle:
@@ -30,7 +30,7 @@ class PlaybackService:
                 self._playback_handle = None
             
             # Load new file
-            self._current_sound = self._audio.load_wav(str(path))
+            self._current_sound = self._audio.load(str(path))
             
             # Reset state
             self._state.loaded_path = path

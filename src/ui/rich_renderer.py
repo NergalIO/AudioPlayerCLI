@@ -19,8 +19,33 @@ class RichRenderer:
         if not state.browser.items:
             text.append("Directory is empty\n", style="yellow")
         else:
-            for i, item in enumerate(state.browser.items):
-                if i == state.browser.selected_index:
+            # Определяем видимое окно для прокрутки
+            # Примерно 15-18 строк доступно для списка файлов (за вычетом заголовка и справки)
+            visible_lines = 18
+            selected_index = state.browser.selected_index
+            total_items = len(state.browser.items)
+            
+            # Вычисляем начальный и конечный индексы для отображения
+            # Выбранный элемент должен быть в центре видимой области, если возможно
+            half_visible = visible_lines // 2
+            
+            if total_items <= visible_lines:
+                # Все элементы помещаются, показываем всё
+                start_index = 0
+                end_index = total_items
+            else:
+                # Вычисляем окно так, чтобы выбранный элемент был виден
+                start_index = max(0, selected_index - half_visible)
+                end_index = min(total_items, start_index + visible_lines)
+                
+                # Если достигли конца списка, сдвигаем окно назад
+                if end_index - start_index < visible_lines:
+                    start_index = max(0, end_index - visible_lines)
+            
+            # Рендерим только видимую часть списка
+            for i in range(start_index, end_index):
+                item = state.browser.items[i]
+                if i == selected_index:
                     text.append("▶ ", style="green bold")
                     if item.item_type == BrowserItemType.DRIVE:
                         text.append(f"💿 {item.display_name}", style="bold white on magenta")
@@ -39,6 +64,10 @@ class RichRenderer:
                         text.append(f"📁 {item.display_name}/\n", style="cyan")
                     else:  # FILE
                         text.append(f"📄 {item.display_name}\n", style="white")
+            
+            # Показываем индикатор прокрутки, если список не весь виден
+            if start_index > 0 or end_index < total_items:
+                text.append(f"\n... ({start_index + 1}-{end_index} of {total_items}) ...\n", style="dim")
         
         text.append("\n", style="dim")
         text.append("Controls:\n", style="bold")

@@ -36,14 +36,14 @@ class XAudio2PyBackend:
             except Exception as e:
                 logger.warning(f"Error shutting down audio engine: {e}")
     
-    def load_wav(self, path: str) -> Any:
-        """Load a WAV file and return a sound object."""
+    def load(self, path: str) -> Any:
+        """Load an audio file (WAV, MP3) and return a sound object."""
         if not self._engine:
             raise RuntimeError("Audio engine not started")
         try:
-            return self._engine.load_wav(path)
+            return self._engine.load(path)
         except Exception as e:
-            logger.error(f"Failed to load WAV file {path}: {e}")
+            logger.error(f"Failed to load audio file {path}: {e}")
             raise
     
     def play(self, sound: Any, volume: float) -> PlaybackHandle:
